@@ -59,7 +59,6 @@ func New() *Client {
 	}
 }
 
-// NewWithHTTP permet d’injecter un http.Client personnalisé (proxy, retry, etc.).
 func NewWithHTTP(h *http.Client) *Client {
 	if h == nil {
 		h = &http.Client{Timeout: 10 * time.Second}
@@ -151,7 +150,6 @@ func (c *Client) get(ctx context.Context, path string, params url.Values, out an
 	defer resp.Body.Close()
 
 	if resp.StatusCode < 200 || resp.StatusCode >= 300 {
-		// L’API renvoie simplement du texte en cas d’erreur ; on se contente du status.
 		return fmt.Errorf("api error: %s", resp.Status)
 	}
 
